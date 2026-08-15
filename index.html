@@ -2,21 +2,24 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#0c0f14" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#071019" />
   <title>Gemstone Membership</title>
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <header class="topbar">
-    <button class="brand" data-route="home" aria-label="Go to home">
-      <span class="brand-mark">◆</span>
+  <header class="top-header">
+    <button class="brand" data-route="home" aria-label="Home">
+      <svg viewBox="0 0 48 42" aria-hidden="true">
+        <path d="M7 13 15 4h18l8 9-17 25L7 13Z" fill="none" stroke="currentColor" stroke-width="2.4"/>
+        <path d="m7 13 17 25 17-25M7 13h34M15 4l9 34L33 4M15 4l9 9 9-9" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      </svg>
       <span>GEMSTONE</span>
     </button>
 
-    <button class="account-mini" data-route="account" aria-label="Open account">
-      <span class="avatar-dot">●</span>
-      <span class="account-mini-text">Account</span>
+    <button class="account-top" data-route="account">
+      <span class="user-icon">♙</span>
+      <span>Account</span>
     </button>
   </header>
 
@@ -24,20 +27,16 @@
 
   <nav class="bottom-nav" aria-label="Main navigation">
     <button data-route="home" data-nav="home">
-      <span class="nav-icon">⌂</span>
-      <span>Home</span>
+      <span class="nav-symbol">⌂</span><span>Home</span>
     </button>
     <button data-route="gemstone" data-nav="gemstone">
-      <span class="nav-icon">◆</span>
-      <span>Gemstone</span>
+      <span class="nav-symbol">◇</span><span>Gemstone</span>
     </button>
     <button data-route="faq" data-nav="faq">
-      <span class="nav-icon">?</span>
-      <span>FAQ</span>
+      <span class="nav-symbol">?</span><span>FAQ</span>
     </button>
     <button data-route="account" data-nav="account">
-      <span class="nav-icon">◉</span>
-      <span>Account</span>
+      <span class="nav-symbol">◎</span><span>Account</span>
     </button>
   </nav>
 

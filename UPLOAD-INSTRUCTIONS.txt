@@ -1,0 +1,14 @@
+GEMSTONE PREMIUM UI UPDATE
+
+Replace ONLY these files in GitHub:
+- index.html
+- styles.css
+- app.js
+
+KEEP your existing:
+- config.js
+- supabase-schema.sql
+
+No database reset is required.
+The design reads the current membership values from Supabase after login.
+Real gemstone photos are loaded from Wikimedia Commons.
