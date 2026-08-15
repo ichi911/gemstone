@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Gemstone Membership</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand" data-route="home">GEMSTONE</div>
+    <nav>
+      <button data-route="home">Home</button>
+      <button data-route="gemstone">Gemstone</button>
+      <button data-route="faq">FAQ</button>
+      <button data-route="account">Account</button>
+    </nav>
+  </header>
+
+  <main id="app">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">MEMBERSHIP COLLECTION</p>
+        <h1>Collect daily. Grow your points. Unlock your Gemstone.</h1>
+        <p class="lead">Create your account to see the full membership levels, point requirements and expiration periods.</p>
+        <div class="actions">
+          <button class="primary" data-route="account">Register / Login</button>
+          <button class="secondary" data-route="gemstone">Explore Gemstones</button>
+        </div>
+      </div>
+      <div class="hero-card">
+        <span>Today</span>
+        <strong>Daily Point Collection</strong>
+        <p>Members can claim once per day.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>Gemstone Membership • Secure member accounts powered by Supabase</footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
