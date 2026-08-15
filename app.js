@@ -14,11 +14,77 @@ let session = null;
 let profile = null;
 let membership = null;
 let wallet = null;
-let currentRoute = "home";
 
-const demoStones = [
-  "Quartz","Amethyst","Citrine","Topaz","Garnet","Aquamarine",
-  "Emerald","Sapphire","Ruby","Diamond","Black Diamond"
+const gemstoneMedia = {
+  "Quartz": {
+    file: "Quartz_crystal.jpg",
+    credit: "Sanjay Acharya",
+    source: "https://commons.wikimedia.org/wiki/File:Quartz_crystal.jpg"
+  },
+  "Amethyst": {
+    file: "Amethystvb.jpg",
+    credit: "Yuval Gelber",
+    source: "https://commons.wikimedia.org/wiki/File:Amethystvb.jpg"
+  },
+  "Citrine": {
+    file: "Citrine_cabochon_gemstone.JPG",
+    credit: "Gemstones~commonswiki",
+    source: "https://commons.wikimedia.org/wiki/File:Citrine_cabochon_gemstone.JPG"
+  },
+  "Topaz": {
+    file: "Large_Topaz_Gemstones.jpg",
+    credit: "Michelle Jo",
+    source: "https://commons.wikimedia.org/wiki/File:Large_Topaz_Gemstones.jpg"
+  },
+  "Garnet": {
+    file: "GarnetEZ.jpg",
+    credit: "Eurico Zimbres",
+    source: "https://commons.wikimedia.org/wiki/File:GarnetEZ.jpg"
+  },
+  "Aquamarine": {
+    file: "Aquamarine_(GeoDIL_number_-_2244).jpg",
+    credit: "Darla Sondrol",
+    source: "https://commons.wikimedia.org/wiki/File:Aquamarine_(GeoDIL_number_-_2244).jpg"
+  },
+  "Emerald": {
+    file: "Cut_Emerald.jpg",
+    credit: "Gaumania",
+    source: "https://commons.wikimedia.org/wiki/File:Cut_Emerald.jpg"
+  },
+  "Sapphire": {
+    file: "Sapphire_Gem.jpg",
+    credit: "Sapphiredge",
+    source: "https://commons.wikimedia.org/wiki/File:Sapphire_Gem.jpg"
+  },
+  "Ruby": {
+    file: "Ruby_gem.JPG",
+    credit: "Humanfeather",
+    source: "https://commons.wikimedia.org/wiki/File:Ruby_gem.JPG"
+  },
+  "Diamond": {
+    file: "Round_Brilliant_Cut_Diamond.jpg",
+    credit: "Petragems",
+    source: "https://commons.wikimedia.org/wiki/File:Round_Brilliant_Cut_Diamond.jpg"
+  },
+  "Black Diamond": {
+    file: "Black_Diamond.JPG",
+    credit: "Trishtha",
+    source: "https://commons.wikimedia.org/wiki/File:Black_Diamond.JPG"
+  }
+};
+
+const membershipPreview = [
+  { name:"Quartz", max_per_user:1, required_points:300, daily_points:20, expiration_days:25 },
+  { name:"Amethyst", max_per_user:2, required_points:500, daily_points:25, expiration_days:30 },
+  { name:"Citrine", max_per_user:2, required_points:1000, daily_points:32, expiration_days:50 },
+  { name:"Topaz", max_per_user:5, required_points:2000, daily_points:63, expiration_days:50 },
+  { name:"Garnet", max_per_user:5, required_points:3000, daily_points:64, expiration_days:50 },
+  { name:"Aquamarine", max_per_user:5, required_points:5000, daily_points:157, expiration_days:50 },
+  { name:"Emerald", max_per_user:5, required_points:7500, daily_points:188, expiration_days:100 },
+  { name:"Sapphire", max_per_user:5, required_points:10000, daily_points:250, expiration_days:100 },
+  { name:"Ruby", max_per_user:3, required_points:15000, daily_points:375, expiration_days:100 },
+  { name:"Diamond", max_per_user:3, required_points:25000, daily_points:500, expiration_days:120 },
+  { name:"Black Diamond", max_per_user:3, required_points:35000, daily_points:700, expiration_days:120 }
 ];
 
 document.addEventListener("click", e => {
@@ -43,7 +109,6 @@ if (supabase) {
 await render("home");
 
 async function render(route) {
-  currentRoute = route;
   setActiveNav(route);
   window.scrollTo({ top: 0, behavior: "smooth" });
 
@@ -59,6 +124,34 @@ function setActiveNav(route){
   });
 }
 
+function imageUrl(name){
+  const media = gemstoneMedia[name];
+  if (!media) return "";
+  return `https://commons.wikimedia.org/wiki/Special:Redirect/file/${encodeURIComponent(media.file)}?width=700`;
+}
+
+function photoMarkup(name){
+  const media = gemstoneMedia[name];
+  if (!media) return `<div class="stone-photo-wrap"></div>`;
+
+  return `
+    <div>
+      <div class="stone-photo-wrap">
+        <img
+          class="stone-photo"
+          src="${imageUrl(name)}"
+          alt="${escapeHtml(name)} gemstone"
+          loading="lazy"
+          referrerpolicy="no-referrer"
+        />
+      </div>
+      <span class="photo-credit">
+        Photo: <a href="${media.source}" target="_blank" rel="noopener">${escapeHtml(media.credit)}</a> / Wikimedia Commons
+      </span>
+    </div>
+  `;
+}
+
 function renderHome(){
   app.innerHTML = `
     <section class="hero-mobile">
@@ -66,14 +159,11 @@ function renderHome(){
         <p class="eyebrow">Gemstone Membership</p>
         <h1>Your daily path to a stronger membership.</h1>
         <p class="lead">
-          Explore the Gemstone levels. Register to unlock point requirements,
-          daily collection values and expiration periods.
+          Choose from 11 Gemstone levels, collect points every day and build toward your membership target.
         </p>
 
         <div class="hero-actions">
-          <button class="primary" data-route="account">
-            ${session ? "Open Account" : "Register / Login"}
-          </button>
+          <button class="primary" data-route="account">${session ? "Open Account" : "Register / Login"}</button>
           <button class="secondary" data-route="gemstone">View Gemstones</button>
         </div>
 
@@ -88,11 +178,11 @@ function renderHome(){
         <div class="hero-gem"></div>
         <div>
           <span class="tag">${session ? "Member access active" : "Members only"}</span>
-          <h3>${session ? "Collect today's points" : "Unlock your Gemstone journey"}</h3>
+          <h3>${session ? "Collect today's points" : "Unlock the complete membership table"}</h3>
           <p class="muted small">
             ${session
-              ? "Open your account to view your progress and collect today's points."
-              : "Create a free account to see the complete membership details."}
+              ? "Open your account to view progress and collect today's points."
+              : "Register to view required points, daily collection, maximum per user and expiration."}
           </p>
         </div>
       </div>
@@ -113,24 +203,26 @@ async function renderGemstones(){
     if (!error) items = data || [];
   }
 
-  const list = session
-    ? items
-    : demoStones.map((name, i) => ({
-        name,
-        teaser: `Level ${i + 1}`
-      }));
+  const list = session ? items : membershipPreview;
 
   app.innerHTML = `
     <section>
       <div class="section-head">
         <p class="eyebrow">11 Membership Levels</p>
-        <h2>Choose your Gemstone</h2>
+        <h2>Gemstone Membership</h2>
         <p class="lead">
           ${session
-            ? "Select a membership and start building points through daily collection."
-            : "Register to unlock the real point targets, daily rewards and expiration periods."}
+            ? "Your updated membership values are shown below."
+            : "Create an account to unlock the full membership values."}
         </p>
       </div>
+
+      ${session ? `
+        <div class="membership-table-note">
+          Each level now shows <b>Max per User</b>, <b>Required Points</b>,
+          <b>Daily Points</b> and <b>Expiration</b>.
+        </div>
+      ` : ""}
 
       <div class="stone-list">
         ${list.map((s, i) => session ? memberStoneCard(s, i) : visitorStoneCard(s, i)).join("")}
@@ -146,16 +238,30 @@ async function renderGemstones(){
 function memberStoneCard(s, i){
   return `
     <article class="stone-card">
-      <div class="stone-icon"></div>
+      ${photoMarkup(s.name)}
+
       <div class="content">
         <span class="tag">Level ${i + 1}</span>
         <h3 class="stone-name">${escapeHtml(s.name)}</h3>
         <p class="muted small">${escapeHtml(s.description || "Gemstone membership level")}</p>
+      </div>
 
-        <div class="stone-meta">
-          <span class="meta-chip">${Number(s.required_points).toLocaleString()} pts</span>
-          <span class="meta-chip">+${Number(s.daily_points).toLocaleString()} / day</span>
-          <span class="meta-chip">${s.expiration_days} days</span>
+      <div class="membership-specs">
+        <div class="membership-spec">
+          <small>Max / User</small>
+          <strong>${Number(s.max_per_user || 1)}</strong>
+        </div>
+        <div class="membership-spec">
+          <small>Required</small>
+          <strong>${Number(s.required_points).toLocaleString()}</strong>
+        </div>
+        <div class="membership-spec">
+          <small>Daily</small>
+          <strong>+${Number(s.daily_points).toLocaleString()}</strong>
+        </div>
+        <div class="membership-spec">
+          <small>Expires</small>
+          <strong>${Number(s.expiration_days)} days</strong>
         </div>
       </div>
 
@@ -171,17 +277,19 @@ function memberStoneCard(s, i){
 function visitorStoneCard(s, i){
   return `
     <article class="stone-card">
-      <div class="stone-icon"></div>
-      <div class="content">
-        <span class="tag">${s.teaser}</span>
-        <h3 class="stone-name">${escapeHtml(s.name)}</h3>
-        <p class="muted small">Membership details are available after registration.</p>
+      ${photoMarkup(s.name)}
 
-        <div class="stone-meta locked">
-          <span class="meta-chip">•••• pts</span>
-          <span class="meta-chip">+•• / day</span>
-          <span class="meta-chip">•• days</span>
-        </div>
+      <div class="content">
+        <span class="tag">Level ${i + 1}</span>
+        <h3 class="stone-name">${escapeHtml(s.name)}</h3>
+        <p class="muted small">Register to unlock this membership's complete values.</p>
+      </div>
+
+      <div class="membership-specs locked">
+        <div class="membership-spec"><small>Max / User</small><strong>••</strong></div>
+        <div class="membership-spec"><small>Required</small><strong>••••</strong></div>
+        <div class="membership-spec"><small>Daily</small><strong>+••</strong></div>
+        <div class="membership-spec"><small>Expires</small><strong>•• days</strong></div>
       </div>
 
       <div class="actions">
@@ -197,32 +305,31 @@ function renderFaq(){
       <div class="section-head">
         <p class="eyebrow">Help Center</p>
         <h2>Frequently Asked Questions</h2>
-        <p class="lead">Quick answers about points, membership and wallet requests.</p>
       </div>
 
       <details open>
         <summary>How do daily points work?</summary>
-        <p class="muted">An active member can collect the configured daily points once per Manila calendar day.</p>
+        <p class="muted">A member can collect the configured daily points once per Manila calendar day.</p>
       </details>
 
       <details>
-        <summary>What happens when my membership reaches the point target?</summary>
-        <p class="muted">The membership becomes active and the expiration period begins based on that Gemstone's configured duration.</p>
+        <summary>What does Max per User mean?</summary>
+        <p class="muted">It is the membership limit assigned to that Gemstone level. The current website stores and displays this value.</p>
       </details>
 
       <details>
-        <summary>What happens after expiration?</summary>
-        <p class="muted">The membership expires. You can begin a new membership cycle and accumulate points again according to your rules.</p>
+        <summary>When does membership expire?</summary>
+        <p class="muted">Once the required point target is reached, the membership becomes active and its configured expiration period begins.</p>
       </details>
 
       <details>
-        <summary>Can visitors see all membership details?</summary>
-        <p class="muted">No. Visitors can see the website and Gemstone names, but the actual membership values are loaded only after login.</p>
+        <summary>Where are the Gemstone photos from?</summary>
+        <p class="muted">The membership cards use real gemstone photography from Wikimedia Commons. Photo credits are shown directly below each image.</p>
       </details>
 
       <details>
         <summary>How does the wallet work?</summary>
-        <p class="muted">Deposit and withdrawal buttons create requests in Supabase. Real money movement still requires a proper payment or payout provider before production.</p>
+        <p class="muted">Deposit and withdrawal actions currently create requests. Real money movement should use a proper payment/payout provider before production.</p>
       </details>
     </section>
   `;
@@ -235,7 +342,7 @@ async function renderAccount(){
         <p class="eyebrow">Setup Required</p>
         <h2>Supabase is not connected</h2>
         <div class="notice error">
-          Your existing <b>config.js</b> must contain your Supabase Project URL and Publishable/Anon key.
+          Keep your existing <b>config.js</b> with your Supabase URL and publishable/anon key.
         </div>
       </section>
     `;
@@ -266,12 +373,10 @@ async function renderAccount(){
           <div class="balance">
             ₱${Number(wallet?.balance || 0).toLocaleString(undefined, {minimumFractionDigits:2, maximumFractionDigits:2})}
           </div>
-
           <div class="action-row">
             <button class="primary" id="depositBtn">＋ Deposit</button>
             <button class="secondary" id="withdrawBtn">－ Withdraw</button>
           </div>
-
           <div id="walletMsg"></div>
         </article>
 
@@ -282,7 +387,11 @@ async function renderAccount(){
             membership
               ? `
                 <div class="stone-title">
-                  <div class="mini-gem"></div>
+                  <div class="mini-gem" style="overflow:hidden">
+                    <img src="${imageUrl(membership.gemstones?.name)}"
+                         alt="${escapeHtml(membership.gemstones?.name || "Gemstone")}"
+                         style="width:100%;height:100%;object-fit:cover">
+                  </div>
                   <div>
                     <h3 style="margin-bottom:3px">${escapeHtml(membership.gemstones?.name || "Gemstone")}</h3>
                     <span class="muted small">${escapeHtml(membership.status || "collecting")}</span>
@@ -299,8 +408,9 @@ async function renderAccount(){
                     <div class="progress-fill" style="width:${pct}%"></div>
                   </div>
 
-                  <div style="display:flex;justify-content:space-between;gap:10px">
+                  <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">
                     <span class="muted small">${pct}% complete</span>
+                    <span class="muted small">Max/User: ${membership.gemstones?.max_per_user || 1}</span>
                     <span class="muted small">${membership.gemstones?.expiration_days || 0} days</span>
                   </div>
                 </div>
@@ -308,15 +418,13 @@ async function renderAccount(){
                 <div class="claim-box">
                   <strong>+${daily.toLocaleString()} points available daily</strong>
                   <p class="muted small">Collect once per Manila calendar day.</p>
-                  <button class="primary" id="claimBtn" style="width:100%">
-                    Collect Today's Points
-                  </button>
+                  <button class="primary" id="claimBtn" style="width:100%">Collect Today's Points</button>
                   <div id="claimMsg"></div>
                 </div>
               `
               : `
                 <h3>No Gemstone selected</h3>
-                <p class="muted">Choose one of the available Gemstone memberships to begin collecting points.</p>
+                <p class="muted">Choose one of the 11 Gemstone memberships to start collecting.</p>
                 <button class="primary" data-route="gemstone" style="width:100%">Choose Gemstone</button>
               `
           }
@@ -324,22 +432,12 @@ async function renderAccount(){
 
         <article class="panel profile-panel">
           <span class="tag">Profile</span>
-
-          <div class="profile-line">
-            <span>Name</span>
-            <strong>${escapeHtml(profile?.name || "Member")}</strong>
-          </div>
-
-          <div class="profile-line">
-            <span>Mobile</span>
-            <strong>${escapeHtml(profile?.mobile_number || "—")}</strong>
-          </div>
-
+          <div class="profile-line"><span>Name</span><strong>${escapeHtml(profile?.name || "Member")}</strong></div>
+          <div class="profile-line"><span>Mobile</span><strong>${escapeHtml(profile?.mobile_number || "—")}</strong></div>
           <div class="profile-line">
             <span>Email</span>
             <strong style="text-align:right;word-break:break-all">${escapeHtml(profile?.email || session.user.email || "")}</strong>
           </div>
-
           <button class="ghost" id="logoutBtn" style="width:100%;margin-top:14px">Logout</button>
         </article>
       </div>
@@ -370,7 +468,6 @@ function renderAuth(){
         <button id="registerTab" class="active">Register</button>
         <button id="loginTab">Login</button>
       </div>
-
       <div class="panel" id="authPanel"></div>
     </section>
   `;
@@ -413,7 +510,6 @@ function renderRegisterForm(){
       <div id="authMsg"></div>
     </form>
   `;
-
   document.querySelector("#registerForm").onsubmit = register;
 }
 
@@ -431,7 +527,6 @@ function renderLoginForm(){
       <div id="authMsg"></div>
     </form>
   `;
-
   document.querySelector("#loginForm").onsubmit = login;
 }
 
@@ -538,7 +633,6 @@ async function claimPoints(){
   }
 
   el.innerHTML = `<div class="notice ok">Success! You collected +${data} points.</div>`;
-
   await loadAccountData();
   setTimeout(() => renderAccount(), 900);
 }

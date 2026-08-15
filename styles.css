@@ -417,3 +417,82 @@ input:focus{border-color:rgba(240,201,107,.65);box-shadow:0 0 0 3px rgba(240,201
   .profile-panel{grid-column:1/-1}
   .bottom-nav{left:50%;transform:translateX(-50%);width:min(520px,94vw);bottom:14px;border:1px solid var(--line);border-radius:22px;padding:8px}
 }
+
+/* === Membership V2: realistic gemstone photography === */
+.stone-card{
+  grid-template-columns:96px 1fr;
+  align-items:start;
+}
+.stone-photo-wrap{
+  width:96px;
+  height:112px;
+  border-radius:18px;
+  overflow:hidden;
+  background:#0b0f15;
+  border:1px solid rgba(255,255,255,.1);
+  box-shadow:0 12px 30px rgba(0,0,0,.26);
+}
+.stone-photo{
+  width:100%;
+  height:100%;
+  display:block;
+  object-fit:cover;
+  transition:transform .35s ease;
+}
+.stone-card:hover .stone-photo{transform:scale(1.05)}
+.photo-credit{
+  display:block;
+  color:#718096;
+  font-size:.60rem;
+  line-height:1.35;
+  margin-top:6px;
+}
+.photo-credit a{
+  color:#8d9bb0;
+  text-decoration:none;
+}
+.membership-specs{
+  grid-column:1/-1;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:8px;
+  margin-top:3px;
+}
+.membership-spec{
+  min-width:0;
+  padding:10px 7px;
+  border-radius:13px;
+  text-align:center;
+  background:#0b1017;
+  border:1px solid var(--line);
+}
+.membership-spec small{
+  display:block;
+  color:var(--muted);
+  font-size:.62rem;
+  margin-bottom:5px;
+}
+.membership-spec strong{
+  display:block;
+  font-size:.82rem;
+  white-space:nowrap;
+}
+.membership-table-note{
+  padding:13px 14px;
+  margin-bottom:16px;
+  border-radius:15px;
+  background:rgba(240,201,107,.055);
+  border:1px solid rgba(240,201,107,.15);
+  color:var(--muted);
+  font-size:.82rem;
+  line-height:1.55;
+}
+@media(max-width:430px){
+  .stone-card{grid-template-columns:82px 1fr;gap:12px}
+  .stone-photo-wrap{width:82px;height:98px}
+  .membership-specs{grid-template-columns:repeat(2,1fr)}
+}
+@media(min-width:760px){
+  .stone-photo-wrap{width:108px;height:128px}
+  .stone-card{grid-template-columns:108px 1fr}
+}

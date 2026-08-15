@@ -1,0 +1,35 @@
+GEMSTONE MEMBERSHIP UPDATE V2
+
+DO NOT CHANGE config.js.
+DO NOT rerun the old full schema.
+
+1) Supabase
+   - Open SQL Editor.
+   - Run membership-update.sql once.
+   - It adds max_per_user and updates all 11 membership values.
+
+2) GitHub
+   Replace ONLY:
+   - app.js
+   - styles.css
+
+3) Keep your current:
+   - index.html
+   - config.js
+   - supabase-schema.sql
+
+The new app uses real gemstone photos hosted by Wikimedia Commons.
+Photo credits are displayed under each gemstone image.
+
+Membership values:
+Level 1  Max 1  Required 300    Daily 20   Expires 25
+Level 2  Max 2  Required 500    Daily 25   Expires 30
+Level 3  Max 2  Required 1000   Daily 32   Expires 50
+Level 4  Max 5  Required 2000   Daily 63   Expires 50
+Level 5  Max 5  Required 3000   Daily 64   Expires 50
+Level 6  Max 5  Required 5000   Daily 157  Expires 50
+Level 7  Max 5  Required 7500   Daily 188  Expires 100
+Level 8  Max 5  Required 10000  Daily 250  Expires 100
+Level 9  Max 3  Required 15000  Daily 375  Expires 100
+Level 10 Max 3  Required 25000  Daily 500  Expires 120
+Level 11 Max 3  Required 35000  Daily 700  Expires 120
